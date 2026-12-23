@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"content="width=device-width",initial-scale=1.0">
+    <title>Секретный подарок</title>
+    <style>
+        body{
+            background:linear-gradient(135deg, #08182b, #214b49);
+            color:#ffe4a3;
+            font-family:Arial,sans-serif;
+            text-align:center;
+            min-height:100vh;
+            margin:0;
+        }
+        .card{
+            max-width:650px;
+            margin:100px auto;
+            padding:50px 30px;
+            background: linear-gradient(145deg, #102637, #183d3b);
+            border: 2px solid  #d9ad62;
+            border-radius:20px;
+        }
+@keyframes goldenGlow {
+    from {
+        box-shadow: 0 0 15px  rgba(255, 215, 100, 0.3);
+    }
+    to {
+        box-shadow: 0 0 60px  rgba(255 , 215, 100, 0.9);
+    }
+}
+.gift-button{
+    background: linear-gradient(135deg,#ffd76a,#b87918);
+    color: 3172330;
+    border:none;
+    border-radius: 12px;
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor:pointer;
+    margin-top: 25px;
+    transition:0.3s;
+}
+.gift-button:hover {
+    transform:scale(1.1);
+    box-shadow: 0 0 30px gold;
+}
+.secret-gift {
+    position: relative;
+    margin: 40px auto;
+    max-width: 700px;
+    padding: 30px;
+    border-radius: 24px;
+    text-align:center ;
+    color: white;
+    background: linear-gradient(135deg, #2b0a3d, #8e28d6, #341155);
+    border: 3px solid gold;
+    box-shadow:0 0 150px gold;
+    animation: goldenGlow 1s ease-in-out infinite alternate ;
+}   
+    </style>  
+
+</head>
+<body>
+    <div class="card">
+        <h1>🎄С новым годом!🎄</h1>
+        <h2>Моим любимым родителям💖</h2>
+        <p>Спасибо за вашу заботу,поддержку и любовь!</p>
+        <p>Ваш сын Никита!</p>    
+        <button class="gift-button" id="openGift">
+            🎁Открыть секретный подарок🎁
+        </button>   
+        <div class="secret-gift"  id="secretGift"   hidden>
+            <H2>🏆ЛЕГЕНДАРНАЯ НАГРАДА🏆</H2>
+            <h1>💛ЛУЧШИЕ РОДИТЕЛИ В МИРЕ💛</h1>
+            <P> Редкость: 🏆ЛЕГЕНДАРНАЯ🏆</P>
+            <P> Шанс выпадения: 0.0001%</P>
+            <p> Спасибо, что вы у меня есть!</p>
+            <button class="gift-button" id="closeGift">
+                ❌Закрыть подарок
+            </button>
+        </div>
+    </div>
+<script>
+    const button = document.getElementById("openGift");
+    const gift = document.getElementById("secretGift");
+    const closeButton = document.getElementById("closeGift");
+
+    button.onclick = function() {
+        gift.hidden = false;
+    };
+
+    closeButton.onclick = function() {
+        gift.hidden = true;
+    };
+</script>
+
+</body>
+</html>
