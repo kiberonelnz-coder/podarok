@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title> Секретный подарок</title>
+        <style>
+            body{
+                background: linear-gradient(90deg,#f3f3f3,#6b3086);
+                color:#ffe4a3;
+                font-family:Arial,sans-serif;
+                text-align: center;
+                min-height:100vh;
+                margin: 0;
+            
+            }
+
+            .card{
+                max-width: 650px;
+
+                margin: 100px auto;
+                padding: 50px 30px;
+                background: linear-gradient(145deg,#e900d5,#3862b1);
+                border-radius:25px;
+                border: 2px solid #ac3b1f
+
+            }
+            .gift-button{
+                background: linear-gradient(135deg,#eeeb3b,#f1f0a0);
+                color:none;
+                border-radius:12px;
+                padding:15px 25px;
+                font-size:18px;
+                font-weight: bold;
+                cursor: pointer;
+
+                margin-top:25px;
+                transition:1s;
+
+
+            }
+            .gift-button:hover{
+                transform:scale(1.1);
+                box-shadow:0 0 30px gold;
+            }
+            .secret-gift{
+                position: relative;
+                margin:40px auto;
+                max-width:700px;
+                padding:30px;
+                border-radius:24px;
+                text-align: center;
+                color: white;
+                background:linear-gradient(135deg,#927f7f,#f51212,#2c2c28);
+                border:3px solid gold;
+                box-shadow:0 0 150px gold;
+                animation: goldenGlow 1s ease-in-out infinite alternate;
+            }
+            @keyframes goldenGlow{
+                from{box-shadow: 0 0 15px rgba(255,215,100,0.3);}
+
+                to{box-shadow:0 0 60px rgba(255,215,100,0.9);}
+            }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h1>С новым годом!🎄🎄🎄🎄</h1>
+            <h2>Моим  любимым родителям!❤️❤️❤️❤️❤️❤️</h2>
+            <p>спасибо за вашу заботу,поддержку и любовь!</p>
+            <p>Ваш сын Максим</p>
+            <button class="gift-button" id="openGift">
+                🤖👾Открыть секретный подарок
+            </button>
+            <div class="secret-gift" id="secretGift"hidden>
+                <h2>Легендарная награда</h2>
+                <h1>Лучшие родители в мире❤️ </h1>
+                <p>Редкость: Легендарная💡</p>
+                <p>Шанс выпадения: 0.000000001%</p>
+                <p>Спасибо,что вы у меня есть</p>
+                <button class="gift-button"id="closeGift">
+                    Закрыть подарок
+                </button>
+                        </div>
+        </div>
+        <script>
+            const button=document.getElementById("openGift")
+            const closeButton=document.getElementById("closeGift")
+            const gift=document.getElementById("secretGift")
+            button.addEventListener("click",function(){
+
+                gift.hidden=false;
+            });
+            closeButton.addEventListener("click",function(){gift.hidden=true});
+        </script>
+        
+    </body>
+
+</html>
