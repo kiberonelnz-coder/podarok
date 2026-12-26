@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+         <meta charset="UTF-8">
+         <title>Подарок от Варечки</title>
+         <style>
+            body{
+                background: linear-gradient(135deg, #b32e34e8, #6e1826d3) ;
+                min-height: 100vh;
+                color: #fff2d6;
+                text-align: center;
+                font-family: Georgia,serif;
+            }
+            .decor {
+    position: fixed;
+    width: 230px;
+    max-width: 300px;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+.top-left {
+    top: 0;
+    left: 0;
+}
+.top-right {
+    top: 0;
+    right: 0;
+}
+.bottom-left {
+    bottom: 0;
+    left: 0;
+}
+.bottom-right {
+    bottom: 0;
+    right: 0;
+}
+.postcard {
+    position: relative;
+    z-index: 1;
+}
+button{
+    background: linear-gradient(135deg,#ffe29a,#c58a30 );
+    cursor: pointer;
+}
+         </style>
+
+    </head> 
+<doby>
+<img class="decor top-left"
+     src="images/corner-top-left.png" alt="">
+
+<img class="decor top-right"
+     src="images/corner-top-right.png" alt="">
+
+<img class="decor bottom-left"
+     src="images/corner-bottom-left.png" alt="">
+
+<img class="decor bottom-right"
+     src="images/corner-bottom-right.png" alt="">
+    <div class="card">
+        <h1>🎄с новым годом !🎄</h1>
+        <h2>дорогие родители!💕</h2>
+        <p>С пасибо за вашу заботу!💚</p>
+        <p>Я вас очень люблю!🩷🩷🩷🩷🩷🥰💜💜💜💜💜💜🖤🖤🖤🖤🖤🖤🖤💞💞💞💕💕💕</p>
+        <button onclick="letter.showModal()"> Открыть письмо</button>
+    </div>
+    <dialog id="letter">
+        <h2>С новым годом!</h2>
+        <p>дорогие мама и папа</p>
+        <p>Желаю счястья и здоровя!</p>
+        <button onclick="letter.close()">Закрыть</button>
+    </dialog>
+    <script>
+        const letter=document.getElementById("letter");
+    </script>
+</doby>
+</html>
