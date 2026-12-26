@@ -1,0 +1,208 @@
+<!DOCTYPE <html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=width=device=width,initial-scale=1">
+        <title>Новогодняя почта</title>
+        <style>
+            body{
+                margin:0;
+                min-height: 100vh;
+                background: linear-gradient(135deg, #650d1b, #b9252d,#650d1b);
+                color: #e6c17d;
+                font-family: Georgia, serif;
+                text-align:center;
+            }
+            .postcard{
+                position:relative;
+                z-index:1;
+                max-width:650px;
+                margin:80px auto;
+                padding: 35px;
+                background: #761723;
+                border:2px solid #e8bc69;
+                border-radius: 25px;
+                box-shadow:0 0 35px #e8bc69;
+            }
+            button{
+                background:linear-gradient(135deg,#ffe29a,#c58a30);
+                color: #451018;
+                padding: 15px 25px;
+                border-radius:12px;
+                font-size: 18px;
+                cursor: pointer;
+                transition: 0.3s;
+            }
+            button:hover{
+                transform: scale(1.08);
+                box-shadow: 0 0 25px #e8bc69;
+            }
+            .decor{
+                position:fixed;
+                width:230px;
+                max-width: 25vw;
+                height: auto;
+                z-index: 0;
+                pointer-events: none;
+            }
+            .top-left{top:0;left:0;}
+            .top-right{top:0;right:0;}
+            .bottom-left{bottom:0;left:0;}
+            .bottom-right{bottom:0;right:0;}    
+            .snow span{
+                position:fixed;
+                top:-40px;
+                color:white;
+                font-size: 26px;
+                pointer-events: none;
+                animation: fall 7s linear infinite;
+            }
+            @keyframes fall{
+                from{transform:translateY(0);}
+                to{transform: translateY(110vh);}
+            }
+            .snow span:nth-child(1) { left: 10%; }
+            .snow span:nth-child(2) { left: 30%; 
+            animation-delay: -2s;}
+            .snow span:nth-child(3) { left: 50%; 
+            animation-delay: -4s;}
+            .snow span:nth-child(4) { left: 70%; 
+            animation-delay: -1s;}
+            .snow span:nth-child(5) { left: 90%; 
+            animation-delay: -3s;}
+            .snow span:nth-child(6) { left: 20%; animation-delay: -3s;}
+            .snow span:nth-child(7) { left: 40%; animation-delay: -1s;}
+            .snow span:nth-child(8) { left: 60%; animation-delay: -5s;}
+            .snow span:nth-child(9) { left: 80%; animation-delay: -2s;}
+            .snow span:nth-child(10) { left: 5%; animation-delay: -4s;}
+            .ded{
+                position: fixed;
+                width:250px;
+                top: 10%;
+                left:0;
+                z-index:10;
+                pointer-events:none;
+                animation:polet 10s linear infinite;
+            }
+            @keyframes polet {
+                0%{
+                    left:-250px;
+                }
+                100%{
+                    left:100%
+                }
+
+            }
+            .iskra{
+                position: fixed;
+                width:  8px;
+                height:8px;
+                background: white;
+                border-radius: 50%;
+                pointer-events: none;
+                z-index:6;
+                box-shadow:
+                0 0 5px white,
+                0 0 10px gold,
+                0 0 20px gold,
+                0 0 30px yellow;
+                animation: sled 1.4s linear forwards;
+            }
+            dialog{
+                background: #fde7d5;
+                color: grgb(116, 80, 59);
+            }
+            @keyframes sled {
+                0%{
+                    opacity:1;
+                    transform: scale(1);
+                }
+                30%{
+                    opacity:0.9;
+            }
+               60%{
+                    opacity:0.5;
+            }
+               80%{
+                    opacity:0.1;
+            }
+               100%{
+                    opacity:0;
+                    transform: translateY(25px) scale(0.3);
+            }
+        }
+        </style>
+    </head>
+    <body>
+        <img class="ded" src = "images/ded.png" alt="">
+        <img class="decor top-left" src="images/corner-top-left.png" alt="">
+         <img class="decor top-right" src="images/corner-top-right.png" alt="">
+          <img class="decor bottom-left" src="images/corner-bottom-left.png" alt="">
+           <img class="decor bottom-right" src="images/corner-bottom-right.png" alt="">
+           <div class="snow">
+            <span>.</span>
+            <span>*</span>
+            <span>.</span>
+            <span>*</span>
+            <span>.</span>
+            <span>*</span>
+            <span>.</span>
+            <span>*</span>
+            <span>*</span>
+            <span>.</span>
+            <span>*</span>
+            <span>*</span>
+           </div>
+        <div class="postcard">
+            <p>✨Новогоднее письмо✨</p>
+            <h1>Письмо для самых самых👈(ﾟヮﾟ👈)</h1>
+            <p> [Специальная доставка родителямх]</p>
+            <button onclick="letter.showModal()">Открыть письмо</button>
+
+        </div>
+        <dialog id="letter">
+            <h2>Дорогие мама,папа,бабушка,дедуки....</h2>
+            <p>Поздравляю вас с новым годом!</p>
+            <p>желаю вам счастья и хорошего настроения,самочувствия!
+                Я вас очень люблю!!🎆<p></p>
+            <button onclick="letter.close()">Закрыть</button>
+        </dialog>
+        <script>
+            const ded = document.querySelector(".ded");
+            function visota(){
+                ded.style.top=Math.random()*75+'%';
+            }
+            visota();
+            ded.addEventListener('animationiteraction',visota)
+            setInterval(function() {
+
+    const mesto = ded.getBoundingClientRect();
+
+    const x = mesto.left + mesto.width * 0.15;
+
+    if (x < 0 || x > window.innerWidth) return;
+
+    const iskra = document.createElement("div");
+
+    iskra.className = "iskra";
+
+    iskra.style.left = x + "px";
+
+    iskra.style.top = mesto.top + mesto.height * 0.7
+        + Math.random() * 30 - 15 + "px";
+
+    const razmer = Math.random() * 8 + 2;
+
+    iskra.style.width = razmer + "px";
+    iskra.style.height = razmer + "px";
+
+    document.body.appendChild(iskra);
+
+    setTimeout(function() {
+        iskra.remove();
+    }, 1100);
+
+}, 16);
+        </script>
+    </body>
+</html>
