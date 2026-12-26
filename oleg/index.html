@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>ПОДАРОК от ОЛЕГА!!!</title>
+    <style>
+        body{
+            background: linear-gradient(135deg,#8d162a,  #b9252d, #650d1b);
+            min-height: 100vh;
+            margin: 0;
+            color: #fff2d6;
+            font-family: Georgia,serif;
+            text-align: center;
+        }
+        .postcard {
+        position: relative;
+        z-index: 1;
+        max-width: 650px;
+        margin:  80px auto;
+        background: #761723;
+        padding: 36px;
+        border: 2px solid #e8bc69;
+        border-radius: 25px;
+        border-radius: 0 0 35px #e8dc69;
+    }
+button{
+    background: linear-gradient(133deg,#ffe29a,#c58a30);
+    color: #451018;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s
+}
+ button:hover{
+    transform: scale(1.08);
+    box-shadow: 0 0 25px gold;
+ }   
+             .decor{
+                position:fixed;
+                width: 230px;
+                max-width: 25vw;
+                height: auto;
+                z-index: 0;
+                pointer-events:none ;
+            }
+            .top-left{top:0;left:0;}
+            .top-right{top:0;right:0;}
+            .bottom-left{bottom:0;left:0;}
+            .bottom-right{bottom:0;right:0;}
+    </style>
+    
+</head>
+<body>
+    <img class="decor top-left"
+     src="images/corner-top-left.png" alt="">
+
+    <img class="decor top-right"
+     src="images/corner-top-right.png" alt="">
+     <img class="decor bottom-left"
+     src="images/corner-bottom-left.png" alt="">
+      <img class="decor bottom-right"
+     src="images/corner-bottom-right.png" alt="">
+
+    <div  class="postcard">                
+        <h1>🎄С Новым Годом🎄🎄💕✨!</h1>
+        <h2>💕Дорогие Мама и Папа💖💕!!</h2>
+        <p>😘Спасибо Мама и Папа за любовь и заботу💖💖🥰😘!!!</p>
+        <p>💕Я вас очень люблю🥰💕</p>
+        <button onclick="letter.showModal()">Открыть письмо</button>
+    </div>
+<dialog id="letter">
+    <h2>С Новым Годом🎄🎆❄️</h2>
+    <p>Мама и Папа за вашу люблвь!!!🥰💕</p>
+    <p>Желаю вам здоровья и счастья!!!💖😘🥰</p>
+    <p>С любовью ваш Олег!🤗✨</p>
+    <button onclick="letter.close()">❌Закрыть письмо</button>
+</dialog>
+<script>
+const letter=document.getElementById("letter");
+</script>
+</body>    
+</html>
