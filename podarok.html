@@ -1,13 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Новогодняя почта</title>
-
+    <title>Подарок от рамзес!</title>
     <style>
-        body {
+    body {
             margin: 0;
             min-height: 100vh;
             background: #9c202a;
@@ -15,8 +12,7 @@
             font-family: Georgia, serif;
             text-align: center;
         }
-
-.decor {
+        .decor {
     position: fixed;
     width: 230px;
     max-width: 300px;
@@ -43,19 +39,14 @@
 .postcard {
     position: relative;
     z-index: 1;
+   }
+button{
+    background: linear-gradient(135deg,#ffe29a,#c58a30);
+    cursor: pointer;
 }
-@media (max-width: 600px) {
-    body {
-        display: grid;
-        align-content: center;
-        min-height: 100svh;
-    }
-}
-
-    </style>
+</style>
 </head>
 <body>
-
 <img class="decor top-left"
      src="images/corner-top-left.png" alt="">
 
@@ -67,18 +58,26 @@
 
 <img class="decor bottom-right"
      src="images/corner-bottom-right.png" alt="">
+    <div class="card">
 
-    <div class="postcard">
-        <p>✨ НОВОГОДНЯЯ ПОЧТА ✨</p>
-
-        <h1>Письмо для самых любимых</h1>
-
-        <p>Специальная доставка маме и папе! ❤️</p>
-
-        <button class="open-letter" id="openLetter">
-            ✉️ Открыть письмо
-        </button>
+        <h1>🎄С новым годом!🎄</h1>
+        <h2>Дорогие родители!💖</h2>
+        <p>Спасибо вам за любовь и заботу!🤗</p>
+        <p>Я вас очень люблю!🥰</p>
+<button onclick="letter.showModal()"> открыть письмо</button>
     </div>
+    <dialog id="letter">
+        <h2>с новым годом </h2>
+        <p>Дорогие родители Спасибо вам за заботу и люблю</p>
+        <p>жлаю вам счастья и здоровя </p>
+        <button onclick="letter.close()">закрыть</button>
+        </dialog>
+        <script>
+const letter=documet.getElementById("letter");
+                
+            
+        
 
+        
 </body>
 </html>
