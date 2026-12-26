@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Подарок от Миши!</title>
+    <style>
+    body {
+            margin: 0;
+            min-height: 100vh;
+            background: #9c202a;
+            color: #fff2d6;
+            font-family: Georgia, serif;
+            text-align: center;
+        }
+        .decor {
+    position: fixed;
+    width: 230px;
+    max-width: 300px;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+.top-left {
+    top: 0;
+    left: 0;
+}
+.top-right {
+    top: 0;
+    right: 0;
+}
+.bottom-left {
+    bottom: 0;
+    left: 0;
+}
+.bottom-right {
+    bottom: 0;
+    right: 0;
+}
+.postcard {
+    position: relative;
+    z-index: 1;
+}
+button{
+    background: linear-gradient(135deg,#ffe29a,#cc780b);
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+<img class="decor top-left"
+     src="images/corner-top-left.png" alt="">
+
+<img class="decor top-right"
+     src="images/corner-top-right.png" alt="">
+
+<img class="decor bottom-left"
+     src="images/corner-bottom-left.png" alt="">
+
+<img class="decor bottom-right"
+     src="images/corner-bottom-right.png" alt="">
+    <div class="card">
+        <h1>🎄С новым годом!🎄</h1>
+        <h2>Дорогие родители!💖</h2>
+        <p>Спасибо вам за любовь и заботу!🤗</p>
+        <p>Я вас очень люблю!🥰</p>
+<button onclick="letter.showModal()">Открыть письмо</button>
+    </div>
+    <dialog id="letter">
+            <h2>с новым годом
+                <p> Дорогие мама и папа спасибо за вашу любовь
+                <p> желаю счасьтя и здоровья
+                <button onclick="letter.close()">Закрыть</button>
+        </dialog>
+    <script>
+        const letter=document.getElementById("letter");
+    </script>
+</body>
+</html>
