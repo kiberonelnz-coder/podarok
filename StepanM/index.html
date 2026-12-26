@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF" 8>
+    <title>Подарок от Степы</title>
+    <style>
+        body{
+            background: linear-gradient(135deg, rgba(250, 4, 4, 0.4), rgb(252, 2, 2));
+            min-height: 100vh;
+            color: aliceblue;
+            text-align: center;
+            font-family: Georgia, serif;
+        }
+.decor {
+    position: fixed;
+    width: 230px;
+    max-width: 300px;
+    height: auto;
+    z-index: 0;
+    pointer-events: none;
+}
+.top-left {
+    top: 0;
+    left: 0;
+}
+.top-right {
+    top: 0;
+    right: 0;
+}
+.bottom-left {
+    bottom: 0;
+    left: 0;
+}
+.bottom-right {
+    bottom: 0;
+    right: 0;
+}
+.postcard {
+    position: relative;
+    z-index: 1;
+}
+button{
+    background:linear-gradient(135deg,#ffe29a,#c58a30);
+    cursor:pointer;
+}
+    </style>
+</head>
+<body>
+    <img class="decor top-left"
+     src="images/corner-top-left.png" alt="">
+
+<img class="decor top-right"
+     src="images/corner-top-right.png" alt="">
+
+<img class="decor bottom-left"
+     src="images/corner-bottom-left.png" alt="">
+
+<img class="decor bottom-right"
+     src="images/corner-bottom-right.png" alt=""><img class="decor top-left"
+     src="images/corner-top-left.png" alt="">
+
+<img class="decor top-right"
+     src="images/corner-top-right.png" alt="">
+
+<img class="decor bottom-left"
+     src="images/corner-bottom-left.png" alt="">
+<img class="decor bottom-right"
+     src="images/corner-bottom-right.png" alt="">
+<div class="card">
+    <h1>🎄с новым годом</h1>
+    <h2>Дорогая мама ❤️</h2>
+<p>Спасибо тебе за любовь</p>
+<button onclick="letter.showModal()">Открыть письмо</button>
+</div>
+<dialog id="letter">
+    <h2>С новым годом!</h2>
+    <p>Дорогая мама, спасибо за твою любовь❤️❤️</p>
+    <p>Желаю счастья и здоровья!!</p>
+    <button onclick="letter.close()">Закрыть</button>
+</dialog>
+<script>
+    const letter=document.getElementById("letter");
+</script>
+</body>
+</html>
