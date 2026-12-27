@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, ititial-scale=1">
+        <title>С Новым Годом</title>
+        <style>
+            body{
+            margin:0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #650d1b, #b9252d,#650d1b);
+            color: aliceblue;
+            font-family: georgia,serif ;
+            text-align: center;
+            }
+            .postcard{
+                position: relative;
+                z-index: 1;
+                max-width: 650px;
+                margin: 80px auto;
+                padding: 35px;
+                background: #761723;
+                border:2px solid #e8bc69;
+                box-shadow: 0 0 35px #e8bc69;
+                border-radius: 25px;
+            }
+            button{
+                background: #e8bc69;
+                color: #451018;
+                padding: 15px 25px;
+                border: none;
+                border-radius: 12px;
+                font-size: 18px;
+                cursor:pointer;
+                transition: 0.5s;
+            }
+            button:hover{
+                transform:scale(1.1);
+                box-shadow: 0 0 35px gold;
+                background: #ffe3af;
+            }
+            .decor{
+                position:fixed;
+                width: 230px;
+                max-width: 25vw;
+                height: auto;
+                z-index: 4;
+                pointer-events:auto;
+                cursor: help;
+                transition: 0.4s;
+            }
+            .decor:hover{
+                filter: drop-shadow(0 0 50px gold);
+                transform: scale(1.1);
+            }
+            .top-left{top:0;left:0;}
+            .top-right{top:0;right:0;}
+            .bottom-left{bottom:0;left:0;}
+            .bottom-right{bottom:0;right:0;}
+            .snow span{
+                position: fixed;
+                top: -40px;
+                color: white;
+                font-size: 26px;
+                pointer-events: none;
+                animation: fall 7s linear infinite;
+            }
+            @keyframes fall{
+                from{transform: translateY(0);}
+                to{transform: translateY(110vh);}
+
+            }
+            .snow span:nth-child(1){left: 10%;}
+            .snow span:nth-child(2){left: 30%; animation-delay: -2s;}
+            .snow span:nth-child(3){left: 50%; animation-delay: -4s;}
+            .snow span:nth-child(4){left: 70%; animation-delay: -1s;}
+            .snow span:nth-child(5){left: 90%; animation-delay: -5s;}
+        </style>
+    </head>
+    <body>
+        <img class="decor top-left" src="images/corner-top-left.png" alt="">
+        <img class="decor top-right" src="images/corner-top-right.png" alt="">
+        <img class="decor bottom-left" src="images/corner-bottom-left.png" alt="">
+        <img class="decor bottom-right" src="images/corner-bottom-right.png" alt=""> 
+        <div class="snow">
+            <span>❄️</span>
+            <span>❄️</span>
+            <span>❄️</span>
+            <span>❄️</span>
+            <span>❄️</span>
+        </div>
+        <div class="postcard">
+        <p>✨Новогодняя почта✨</p>
+        <h1>Письмо для самых любимых</h1>
+        <p>Специальная доставка маме и папе</p>
+        <button>Дед мороз спрятал письмо среди новогодних украшений. сможешь его найти?</button>
+        </div>
+        <dialog id="letter">
+            <h2>С НОВЫМ ГОДОМ!!!</h2>
+            <p>Дорогие мама и папа, с Новым годом! Спасибо, что вы есть. Желаю крепкого здоровья, уюта и побольше тёплых, спокойных моментов. Люблю вас ❤️</p>
+            <button onclick="letter.close()">
+                закрыть письмо
+            </button>
+        </dialog>
+        <script>
+            const vetki = document.querySelectorAll(".decor"); 
+            const pismo = document.getElementById("letter")
+            const chislo=Math.random()*vetki.length;
+            const nomer=Math.floor(chislo)
+
+            const secret = vetki[nomer]
+            secret.onclick = function(){
+                pismo.showModal();
+            };
+
+
+        </script>
+    </body>
+</html>
