@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Game</title>
+
+<style>
+    body {
+        background: #222;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    #game {
+        width: 400px;
+        height: 400px;
+        background: white;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .character {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        font-size: 30px;
+        line-height: 30px;
+        font-family: monospace;
+        user-select: none;
+    }
+
+    #player { color: blue; }
+    #enemy { color: red; }
+    #trail { color: black; }
+
+    #gameOverScreen {
+        position: fixed;
+        inset: 0;
+        background: black;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 10;
+    }
+
+    #gameOverText {
+        display: none;
+        color: red;
+        font-family: monospace;
+        font-size: 32px;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="game">
+    <div id="player" class="character">█</div>
+    <div id="enemy" class="character">█</div>
+    <div id="trail" class="character">█</div>
+</div>
+
+<div id="gameOverScreen">
+    <div id="gameOverText"></div>
+</div>
+
+<script>
+const playerEl = document.getElementById("player");
+const enemyEl = document.getElementById("enemy");
+const trailEl = document.getElementById("trail");
+
+let player = { x: 180, y: 180 };
+let enemy = { x: 30, y: 30 };
+let trail = { x: 180, y: 180 };
+
+const playerSpeed = 3;
+const enemySpeed = 2.2;
+const trailSpeed = 2.5;
+
+let keys = {};
+let path = [];
+let enemyActivated = false;
+let gameOver = false;
+
+let audioContext;
+let musicBus;
+let noiseBuffer;
+let musicTimer;
+let horrorNoise = null;
+let lastKnock = 0;
+
+let cryingOscillators = [];
+let cryingGain = null;
+let cryingLFO = null;
+
+const BPM = 180;
+const stepDuration = 60000 / BPM / 4;
+
+function setupAudio() {
+    if (audioContext) return;
+
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    musicBus = audioContext.createGain();
+    musicBus.gain.value = 0.35;
+    musicBus.connect(audioContext.destination);
+
+    noiseBuffer = audioContext.createBuffer(
+        1,
+        audioContext.sampleRate * 2,
+        audioContext.sampleRate
+    );
+
+    const data = noiseBuffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    startMusic();
+}
+
+function playTone(freq, duration, type = "square", volume = 0.08) {
+    if (!audioContext || gameOver) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(musicBus);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + duration);
+}
+
+function playKick() {
+    if (!audioContext || gameOver) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(130, audioContext.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(
+        35,
+        audioContext.currentTime + 0.12
+    );
+
+    gain.gain.setValueAtTime(0.35, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.15
+    );
+
+    osc.connect(gain);
+    gain.connect(musicBus);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.15);
+}
+
+function playNoiseDrum(volume = 0.12, duration = 0.1) {
+    if (!audioContext || gameOver) return;
+
+    const source = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+
+    source.buffer = noiseBuffer;
+    filter.type = "highpass";
+    filter.frequency.value = 1000;
+
+    gain.gain.setValueAtTime(volume, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + duration
+    );
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(musicBus);
+
+    source.start();
+    source.stop(audioContext.currentTime + duration);
+}
+
+function playSnare() {
+    playNoiseDrum(0.16, 0.12);
+}
+
+function playHat() {
+    playNoiseDrum(0.045, 0.045);
+}
+
+let musicStep = 0;
+
+function scheduleStep() {
+    if (gameOver) return;
+
+    const beat = musicStep % 16;
+
+    if (beat % 4 === 0) playKick();
+    if (beat === 4 || beat === 12) playSnare();
+    if (beat % 2 === 0) playHat();
+
+    const melody = [
+        523, 659, 784, 659,
+        587, 698, 880, 698,
+        523, 659, 784, 988,
+        880, 784, 659, 587
+    ];
+
+    playTone(melody[beat], 0.12, "square", 0.055);
+
+    const bass = [131, 131, 165, 165, 196, 196, 165, 165];
+    playTone(bass[musicStep % bass.length], 0.16, "triangle", 0.09);
+
+    musicStep++;
+}
+
+function startMusic() {
+    if (musicTimer) return;
+
+    scheduleStep();
+    musicTimer = setInterval(scheduleStep, stepDuration);
+}
+
+function playGlitch() {
+    if (!audioContext || gameOver) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = "sawtooth";
+    osc.frequency.value = 55;
+
+    gain.gain.setValueAtTime(4.0, audioContext.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audioContext.currentTime + 0.18
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.18);
+}
+
+function playHorrorNoise() {
+    if (!audioContext) return;
+
+    musicBus.gain.setTargetAtTime(
+        0,
+        audioContext.currentTime,
+        0.04
+    );
+
+    const source = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const gain = audioContext.createGain();
+
+    source.buffer = noiseBuffer;
+    source.loop = true;
+
+    filter.type = "highpass";
+    filter.frequency.value = 2800;
+
+    gain.gain.value = 0.075;
+
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioContext.destination);
+
+    source.start();
+    horrorNoise = source;
+}
+
+// Запуск плача
+function startQuietCrying() {
+    if (!audioContext || cryingOscillators.length > 0) return;
+
+    const now = audioContext.currentTime;
+
+    cryingGain = audioContext.createGain();
+
+    cryingGain.gain.setValueAtTime(0, now);
+    cryingGain.gain.linearRampToValueAtTime(1.0, now + 0.3);
+
+    cryingGain.connect(audioContext.destination);
+
+    const osc1 = audioContext.createOscillator();
+    osc1.type = "sine";
+    osc1.frequency.value = 480;
+
+    const osc2 = audioContext.createOscillator();
+    osc2.type = "sine";
+    osc2.frequency.value = 620;
+
+    cryingLFO = audioContext.createOscillator();
+    const lfoGain = audioContext.createGain();
+
+    cryingLFO.frequency.value = 4;
+    lfoGain.gain.value = 12;
+
+    cryingLFO.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+    lfoGain.connect(osc2.frequency);
+
+    const secondGain = audioContext.createGain();
+    secondGain.gain.value = 0.35;
+
+    osc1.connect(cryingGain);
+    osc2.connect(secondGain);
+    secondGain.connect(cryingGain);
+
+    osc1.start();
+    osc2.start();
+    cryingLFO.start();
+
+    cryingOscillators = [osc1, osc2, cryingLFO];
+}
+
+// Остановка плача
+function stopQuietCrying() {
+    if (!audioContext || cryingOscillators.length === 0) return;
+
+    const now = audioContext.currentTime;
+
+    cryingGain.gain.cancelScheduledValues(now);
+    cryingGain.gain.setTargetAtTime(0, now, 0.05);
+
+    cryingOscillators.forEach(osc => {
+        try {
+            osc.stop(now + 0.3);
+        } catch (e) {}
+    });
+
+    cryingOscillators = [];
+    cryingLFO = null;
+    cryingGain = null;
+}
+
+function triggerGameOver() {
+    if (gameOver) return;
+
+    gameOver = true;
+
+    clearInterval(musicTimer);
+    musicTimer = null;
+
+    if (audioContext && audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+
+    playHorrorNoise();
+
+    setTimeout(() => {
+        document.getElementById("gameOverScreen").style.display = "flex";
+
+        if (horrorNoise) {
+            horrorNoise.stop();
+            horrorNoise = null;
+        }
+
+        setTimeout(() => {
+            const text = document.getElementById("gameOverText");
+
+            if (Math.random() < 0.4) {
+                text.textContent = "I se█ §ou";
+            } else {
+                text.textContent = "Y§u ||re █ot Fi§█st";
+            }
+
+            text.style.display = "block";
+
+            startQuietCrying();
+
+            setTimeout(() => {
+                stopQuietCrying();
+                window.location.href = "https://yandex.ru/";
+            }, 2000);
+
+        }, 2000);
+
+    }, 5000);
+}
+
+function updatePosition(element, obj) {
+    element.style.left = obj.x + "px";
+    element.style.top = obj.y + "px";
+}
+
+function distance(a, b) {
+    return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function update() {
+    if (gameOver) return;
+
+    let dx = 0;
+    let dy = 0;
+
+    if (keys["w"] || keys["ArrowUp"]) dy -= 1;
+    if (keys["s"] || keys["ArrowDown"]) dy += 1;
+    if (keys["a"] || keys["ArrowLeft"]) dx -= 1;
+    if (keys["d"] || keys["ArrowRight"]) dx += 1;
+
+    if (dx !== 0 || dy !== 0) {
+        enemyActivated = true;
+
+        const length = Math.hypot(dx, dy);
+        dx /= length;
+        dy /= length;
+
+        player.x += dx * playerSpeed;
+        player.y += dy * playerSpeed;
+
+        player.x = Math.max(0, Math.min(370, player.x));
+        player.y = Math.max(0, Math.min(370, player.y));
+
+        path.push({ x: player.x, y: player.y });
+
+        if (path.length > 2000) {
+            path.shift();
+        }
+    }
+
+    if (enemyActivated) {
+        const ex = player.x - enemy.x;
+        const ey = player.y - enemy.y;
+        const length = Math.hypot(ex, ey);
+
+        if (length > 0) {
+            enemy.x += (ex / length) * enemySpeed;
+            enemy.y += (ey / length) * enemySpeed;
+        }
+    }
+
+    if (path.length > 0) {
+        const target = path[0];
+        const tx = target.x - trail.x;
+        const ty = target.y - trail.y;
+        const length = Math.hypot(tx, ty);
+
+        if (length < trailSpeed) {
+            trail.x = target.x;
+            trail.y = target.y;
+            path.shift();
+        } else {
+            trail.x += (tx / length) * trailSpeed;
+            trail.y += (ty / length) * trailSpeed;
+        }
+    }
+
+    updatePosition(playerEl, player);
+    updatePosition(enemyEl, enemy);
+    updatePosition(trailEl, trail);
+
+    const currentDistance = distance(player, enemy);
+
+    if (currentDistance < 30) {
+        triggerGameOver();
+        return;
+    }
+
+    if (currentDistance < 150) {
+        const now = Date.now();
+        const interval = currentDistance < 70 ? 200 : 600;
+
+        if (now - lastKnock > interval) {
+            playGlitch();
+            lastKnock = now;
+        }
+    }
+}
+
+document.addEventListener("keydown", (event) => {
+    keys[event.key] = true;
+
+    if (!audioContext) {
+        setupAudio();
+    } else if (audioContext.state === "suspended") {
+        audioContext.resume();
+    }
+});
+
+document.addEventListener("keyup", (event) => {
+    keys[event.key] = false;
+});
+
+updatePosition(playerEl, player);
+updatePosition(enemyEl, enemy);
+updatePosition(trailEl, trail);
+
+setInterval(update, 16);
+</script>
+
+</body>
+</html>
